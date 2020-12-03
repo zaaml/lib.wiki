@@ -25,7 +25,7 @@ Install-Package Zaaml.Themes.Metro -Prerelease
 ```
 
 ### 3. Modify the content of the following files:
-#### ```App.xaml```
+#### ```App.xaml.cs```
 ```cs
 using Zaaml.PresentationCore.Theming;
 using Zaaml.Theming;
