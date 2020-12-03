@@ -1,1 +1,3 @@
-## [Home](/Zaaml/lib/wiki)
+## [Home](/zaaml/lib/wiki)
+
+* [Getting started](Getting-started)
