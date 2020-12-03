@@ -1,5 +1,8 @@
 This tutorial shows how to create a simple WPF application and use Zaaml UI components within it.
 
+### Source code
+The source code for this tutorial is available in [Zaaml examples repo](https://github.com/zaaml/examples/tree/master/source/Tutorials/GettingStarted)
+
 ### Prerequisites
 This tutorial requires _Visual Studio 2019_ and _.NET 5_ installed on your machine.
 
@@ -30,7 +33,7 @@ Install-Package Zaaml.Themes.Metro -Prerelease
 using Zaaml.PresentationCore.Theming;
 using Zaaml.Theming;
 
-namespace ZaamlStart
+namespace GettingStarted
 {
   public partial class App
   {
@@ -48,7 +51,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Zaaml.UI.Controls.ListView;
 
-namespace ZaamlStart
+namespace GettingStarted
 {
   public partial class MainWindow
   {
@@ -57,7 +60,7 @@ namespace ZaamlStart
       InitializeComponent();
     }
 
-    public List<string> ListData { get; } = new List<string>(Enumerable.Range(0, 100).Select(i => $"List Item {i}"));
+    public List<string> ListData { get; } = new List<string>(Enumerable.Range(0, 1000).Select(i => $"List Item {i}"));
   }
 
   public sealed class ListViewFilter : ListViewItemTextFilter<string>
@@ -72,12 +75,12 @@ namespace ZaamlStart
 #### ```MainWindow.xaml```
 ```xaml
 <zm:AppWindow
-  x:Class="ZaamlStart.MainWindow"
+  x:Class="GettingStarted.MainWindow"
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
   xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-  xmlns:zaamlStart="clr-namespace:ZaamlStart"
+  xmlns:zaamlStart="clr-namespace:GettingStarted"
   xmlns:zm="http://schemas.zaaml.com/xaml"
   Title="Zaaml Getting Started Tutorial"
   WindowStartupLocation="CenterScreen"
@@ -94,10 +97,10 @@ namespace ZaamlStart
     </zm:HeaderedContentControl>
 
     <!--  ListView control  -->
-    <zm:ListViewControl 
+    <zm:ListViewControl
       ItemsSource="{Binding Path=ListData, RelativeSource={RelativeSource FindAncestor, AncestorType=zm:AppWindow}}">
       <zm:ListViewControl.ItemsFilter>
-        <zaamlStart:ListViewFilter Delay="0:0:0.2" 
+        <zaamlStart:ListViewFilter Delay="0:0:0.2"
                                    FilterText="{Binding Path=FilterText, ElementName=ListViewFilter}" />
       </zm:ListViewControl.ItemsFilter>
 
