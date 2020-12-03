@@ -116,3 +116,5 @@ namespace ZaamlStart
 </zm:AppWindow>
 ```
 ### 4. Build and run the application.
+The following application will be started:\
+![](/zaaml/lib/wiki/images/GettingStartedApp.png)
